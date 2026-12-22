@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you, my love</title>
+<meta name="claude:search" content="A romantic, interactive apology letter in five scenes. The reader moves through a heartfelt message, chooses how to respond, and watches a rose bouquet bloom. Black, blush and rose gold with falling petals and soft music.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#070405;--wine:#2a0f17;--blush:#f4c2c8;--gold:#d9a38f;--text:#f8e9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,var(--wine),var(--ink) 70%) fixed var(--ink);color:var(--text);font:1.22rem/1.65 'Cormorant Garamond',Georgia,serif;text-align:center;min-height:100vh;overflow-x:hidden}
+section{display:none;min-height:92vh;max-width:34rem;margin:auto;padding:4.5rem 1.4rem;flex-direction:column;justify-content:center;align-items:center;gap:1.3rem}
+section.on{display:flex;animation:in 1.6s ease both}
+@keyframes in{from{opacity:0;filter:blur(10px);transform:scale(.97)}}
+h1,h2,.script{font-family:Parisienne,cursive;font-weight:400;color:var(--blush);text-shadow:0 0 22px #f4a9b566;line-height:1.25}
+h1{font-size:clamp(2.6rem,12vw,4rem)}h2{font-size:clamp(2.2rem,9vw,3rem)}
+.letter{text-align:left;display:grid;gap:1.1rem}
+button{font:600 1.15rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;border-radius:99px;border:1px solid var(--gold);padding:.75rem 1.8rem;background:linear-gradient(120deg,#f4c2c8,#d9a38f);color:#2a0f17;box-shadow:0 0 24px #d9a38f55;transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 38px #f4c2c8aa}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.quiet{background:transparent;color:var(--blush)}
+.cards{display:grid;gap:.9rem;width:100%}
+.card{background:#ffffff08;color:var(--blush);border-radius:18px;padding:1.1rem;box-shadow:none;font-size:1.3rem}
+.card span{display:block;max-height:0;overflow:hidden;opacity:0;color:var(--text);font-weight:400;font-style:italic;transition:.6s}
+.card[aria-expanded=true]{background:#f4c2c81a;box-shadow:0 0 30px #f4c2c844}
+.card[aria-expanded=true] span{max-height:12rem;opacity:1;margin-top:.5rem}
+.heart{font-size:3.5rem;animation:beat 1.6s infinite;filter:drop-shadow(0 0 16px #f4a9b5)}
+@keyframes beat{15%,40%{transform:scale(1.18)}28%,60%{transform:scale(1)}}
+.fx{position:fixed;top:-8vh;pointer-events:none;z-index:2;width:13px;height:17px;background:linear-gradient(140deg,#f4c2c8,#a8485f);border-radius:80% 10% 70% 30%;opacity:.6;animation:fall linear infinite}
+.fx.h{background:none;width:auto;height:auto;color:var(--gold)}
+@keyframes fall{to{transform:translate(12vw,115vh) rotate(540deg)}}
+#music{position:fixed;right:1rem;top:calc(env(safe-area-inset-top,0px) + .8rem);z-index:5;font-size:.95rem;padding:.35rem 1rem}
+#bouquet{width:min(100%,24rem);height:auto}
+.stem{stroke:#5f7d5a;stroke-width:3;fill:none;stroke-dasharray:400;stroke-dashoffset:400}
+.bloom,.leaf{transform:scale(0);transform-box:fill-box;transform-origin:center}
+.grow .stem{animation:draw 3s ease forwards}
+.grow .leaf{animation:pop 1.5s 2s ease forwards}
+.grow .bloom{animation:pop 2.6s cubic-bezier(.2,.8,.3,1.1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<button id="music" class="quiet" aria-pressed="false">▶ Play our music</button>
+
+<section class="on">
+<div class="heart">❤️</div>
+<h1>Hey, My Love ❤️</h1>
+<p>I know I upset you, and there is something I really need you to know…</p>
+<button data-go="1">Read my heart ❤️</button>
+</section>
+
+<section>
+<h2>I’m so sorry, Michael</h2>
+<div class="letter">
+<p>I spent a long time on the phone with your friend, and I didn’t stop to think about how that might feel for you. I should have.</p>
+<p>Maybe it felt like he was getting the time and attention you wanted from me. Maybe it felt disrespectful, or like you didn’t matter much in that moment. You know what you felt better than I do, and I want to hear it if you want to tell me.</p>
+<p>I never meant to make you uncomfortable or taken for granted. But not meaning to doesn’t undo it. It happened, it affected you, and I’m not going to talk you out of your feelings.</p>
+<p>I’m sorry for the length of that call, and for not noticing what it could be doing to us.</p>
+</div>
+<button data-go="2">There’s more</button>
+</section>
+
+<section>
+<h2>Me, right now</h2>
+<p>Tap a face.</p>
+<div style="display:flex;gap:.6rem;justify-content:center">
+<button class="quiet" style="font-size:2rem;padding:.4rem .8rem" aria-label="Sorry face" onclick="feel.textContent='I’m really sorry, babe.'">🥺</button>
+<button class="quiet" style="font-size:2rem;padding:.4rem .8rem" aria-label="Hug" onclick="feel.textContent='I’d love to hug you, whenever you want one.'">🫂</button>
+<button class="quiet" style="font-size:2rem;padding:.4rem .8rem" aria-label="Ear" onclick="feel.textContent='Tell me how you felt. I’ll just listen.'">👂</button>
+<button class="quiet" style="font-size:2rem;padding:.4rem .8rem" aria-label="Heart" onclick="feel.textContent='I love you, Michael Ryan. So much.'">❤️</button>
+</div>
+<p id="feel" class="script" style="font-size:1.8rem;min-height:6rem" aria-live="polite"></p>
+<button data-go="3">One question</button>
+</section>
+
+<section>
+<h2>Can you forgive me, my love?</h2>
+<p>Answer honestly. Either answer is okay.</p>
+<button data-go="4">Yes, I forgive you ❤️</button>
+<button class="quiet" data-go="5">I need some time.</button>
+</section>
+
+<section>
+<div class="heart">❤️</div>
+<h2>Thank you, my love</h2>
+<p>I don’t take that lightly. Forgiving me doesn’t mean the conversation is closed. If something still stings, tell me. I’ll listen.</p>
+<button data-go="6">I have one last thing</button>
+</section>
+
+<section>
+<h2>Take all the time you need</h2>
+<p>You don’t have to rush your feelings, and you don’t owe me an answer today. I’m still sorry, and I still love you.</p>
+<p>When you want to talk, I’ll listen. Until then, I’ll respect your space.</p>
+<button class="quiet" data-go="6">See what I made for you</button>
+</section>
+
+<section>
+<p class="script" style="font-size:1.8rem">Michael Ryan, I don’t expect to be perfect. I just want to love you better, understand you deeper, and keep choosing us.</p>
+<svg id="bouquet" viewBox="0 0 320 360" role="img" aria-label="A bouquet of roses blooming"></svg>
+<h1>Michael Ryan</h1>
+<p class="script" style="font-size:1.9rem">Forever with love,<br>Your girl ❤️</p>
+<button class="quiet" data-go="0">Read it again</button>
+</section>
+
+<script>
+const S=[...document.querySelectorAll('section')],svg=document.getElementById('bouquet');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ const n=+b.dataset.go;S.forEach((s,i)=>s.classList.toggle('on',i===n));scrollTo(0,0);
+ svg.classList.remove('grow');if(n===6){void svg.getBoundingClientRect();svg.classList.add('grow')}
+ if(n===1&&!started)toggle();
+});
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.setAttribute('aria-expanded',c.getAttribute('aria-expanded')!=='true'));
+
+// bouquet
+const roses=[[160,70,34],[95,105,30],[225,105,30],[130,148,28],[195,150,28],[62,165,23],[258,165,23]];
+let art=roses.map(([x,y])=>`<path class="stem" d="M${160+(x-160)*-.15} 345Q160 260 ${x} ${y}"/>`).join('');
+[[105,225,-40],[215,225,40],[80,200,-60],[240,200,60]].forEach(([x,y,a])=>art+=`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse class="leaf" rx="11" ry="26" fill="#4d6b4a"/></g>`);
+const shades=['#8f2f48','#b84d66','#d97b8c','#eca5ae','#f4c2c8'];
+roses.forEach(([x,y,r],i)=>{
+ let p='';shades.forEach((c,k)=>{const q=r*(1-k*.18);for(let j=0;j<5;j++){const a=(j*72+k*37)*Math.PI/180;p+=`<circle cx="${Math.cos(a)*q*.42}" cy="${Math.sin(a)*q*.42}" r="${q*.6}" fill="${c}" stroke="#d9a38f" stroke-width=".6"/>`}});
+ art+=`<g transform="translate(${x} ${y})"><g class="bloom" style="animation-delay:${1.6+i*.35}s">${p}</g></g>`;
+});
+svg.innerHTML=art+'<path d="M135 285Q160 300 185 285L180 300Q160 310 140 300ZM158 298L135 345M162 298L188 342" stroke="#d9a38f" stroke-width="5" fill="#d9a38f"/>';
+
+// petals and hearts
+for(let i=0;i<20;i++){const e=document.createElement('i');e.className='fx'+(i%4?'':' h');if(!(i%4))e.textContent='♥';
+ e.style.cssText=`left:${Math.random()*100}vw;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;document.body.append(e)}
+
+// original instrumental, synthesised here
+let ac,out,timer,started=false,playing=false,step=0,next=0;
+const chords=[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]];
+function note(m,t,len,v){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=440*2**((m-69)/12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len)}
+function tick(){while(next<ac.currentTime+.5){const c=chords[(step>>3)%4],i=step%8;
+ if(!i)note(c[0]-12,next,4,.12);note(c[[0,1,2,3,4,3,2,1][i]]+12,next,2,.09);step++;next+=.46}}
+function toggle(){const b=document.getElementById('music');
+ try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}
+ started=true;playing=!playing;
+ if(playing){ac.resume();next=ac.currentTime+.05;tick();timer=setInterval(tick,150)}else{clearInterval(timer);ac.suspend()}
+ b.textContent=playing?'❚❚ Pause music':'▶ Play our music';b.setAttribute('aria-pressed',playing)}catch(e){b.hidden=true}}
+document.getElementById('music').onclick=toggle;
+</script>
+</body>
+</html>
